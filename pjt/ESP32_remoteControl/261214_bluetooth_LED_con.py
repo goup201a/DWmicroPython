@@ -5,7 +5,7 @@ NAME = "CAM-DW201-권지강"                         # ★ 내 이름으로 바�
 btn = Pin(0, Pin.IN, Pin.PULL_UP)               # 누르면 0
 flash = PWM(Pin(4), freq=1000, duty=0)          # 플래시 밝기 0~1023 (직시 금지)
 red = Pin(33, Pin.OUT, value=1)                 # 빨간 LED: 0 이 켜짐
-BRIGHT = 60                                     # 약한 밝기
+BRIGHT = 10                                     # 약한 밝기
 
 # ── 블루투스: 보드→폰(TX) 통로와 폰→보드(RX) 통로를 둘 다 만든다 ──
 UART = bluetooth.UUID("6E400001-B5A3-F393-E0A9-E50E24DCCA9E")
@@ -62,13 +62,25 @@ def task_10ms():
     global btn_last, command
     if command:                                 # 폰에서 온 명령이 있으면 처리한다
         if command == "1":
-            flash.duty(BRIGHT)
+            flash.duty(range)
             red.value(0)
-            send("플래시 켜짐")
+            send("플래시 밝기 10")
         elif command == "0":
             flash.duty(0)
             red.value(1)
             send("플래시 꺼짐")
+        elif command == "2":
+            flash.duty(30)
+            red.value(0)
+            send("플래시 밝기 40")
+        elif command == "3":
+            flash.duty(55)
+            red.value(0)
+            send("플래시 밝기 70")
+        elif command == "4":
+            flash.duty(80)
+            red.value(0)
+            send("플래시 밝기 100")
         else:
             send("모르는 명령: " + command)
         command = ""                            # 처리했으니 포스트잇을 뗀다
