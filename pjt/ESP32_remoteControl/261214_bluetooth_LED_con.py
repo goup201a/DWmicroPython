@@ -62,25 +62,13 @@ def task_10ms():
     global btn_last, command
     if command:                                 # 폰에서 온 명령이 있으면 처리한다
         if command == "1":
-            flash.duty(range)
+            flash.duty(BRIGHT)
             red.value(0)
             send("플래시 밝기 10")
         elif command == "0":
             flash.duty(0)
             red.value(1)
             send("플래시 꺼짐")
-        elif command == "2":
-            flash.duty(30)
-            red.value(0)
-            send("플래시 밝기 40")
-        elif command == "3":
-            flash.duty(55)
-            red.value(0)
-            send("플래시 밝기 70")
-        elif command == "4":
-            flash.duty(80)
-            red.value(0)
-            send("플래시 밝기 100")
         else:
             send("모르는 명령: " + command)
         command = ""                            # 처리했으니 포스트잇을 뗀다
@@ -109,5 +97,3 @@ except KeyboardInterrupt:
     print("정지")
 
 # ⭐️ 도전: 폰에서 "2" 를 보내면 플래시가 더 밝아지게 command 처리를 한 칸 더 늘려 보자.
-
-# 
